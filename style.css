@@ -1,0 +1,110 @@
+:root {
+    --bg-color: #000000;
+    --env-color: #f07167;
+    --env-inside: #df5e55;
+    --letter-color: #ffffff;
+    --text-color: #ff0000;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+}
+
+.envelope-wrapper {
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover {
+    transform: scale(1.03);
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background-color: var(--env-inside);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.top-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid var(--env-color);
+    transform-origin: top;
+    transition: transform 0.4s ease-in-out, z-index 0.2s ease-in-out;
+    z-index: 3;
+}
+
+.body-envelope {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid #f28482;
+    border-right: 140px solid #f28482;
+    border-bottom: 90px solid var(--env-color);
+    border-top: 90px solid transparent;
+    z-index: 2;
+}
+
+.letter {
+    position: absolute;
+    bottom: 5px;
+    left: 15px;
+    width: 250px;
+    height: 160px;
+    background-color: var(--letter-color);
+    border-radius: 5px;
+    z-index: 0;
+    transition: transform 0.4s ease-in-out;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.words {
+    padding: 20px;
+    text-align: center;
+    color: #333;
+    font-weight: bold;
+}
+
+.words p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.words .highlight {
+    font-size: 24px;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.envelope-wrapper.open .top-flap {
+    transform: rotateX(180px);
+    z-index: 0;
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-90px);
+    z-index: 0;
+}
